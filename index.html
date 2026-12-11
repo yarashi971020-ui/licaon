@@ -2,6 +2,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E0WSJ2ZEQT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E0WSJ2ZEQT');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2F4F'/%3E%3Cpath d='M22 14h9v28h15v8H22z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
@@ -190,7 +191,7 @@ section.blk{padding-block:clamp(64px,9vw,112px);border-bottom:1px solid var(--li
 .plan{position:relative;display:flex;flex-direction:column;gap:14px;background:var(--sheet);border:1.5px solid var(--line);border-radius:var(--r);padding:28px 24px;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s;transform-style:preserve-3d}
 .plan:hover{border-color:var(--ink);box-shadow:0 22px 36px -20px rgba(47,59,53,.4)}
 .plan.pick{border-color:var(--ink)}
-.plan.pick::after{content:"いちばん選ばれています（仮）";position:absolute;top:-13px;left:20px;background:var(--wood);color:var(--on-ink);font:700 12px/1 var(--f-body);padding:7px 12px;border-radius:999px}
+.plan.pick::after{content:"いちばん選ばれています";position:absolute;top:-13px;left:20px;background:var(--wood);color:var(--on-ink);font:700 12px/1 var(--f-body);padding:7px 12px;border-radius:999px}
 .plan .lead{font-size:14px;color:var(--ink-soft);margin-top:-8px}
 .price{font:900 40px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
 .price small{font:700 15px var(--f-body);margin-left:4px;color:var(--ink-soft)}
@@ -241,12 +242,96 @@ footer{padding-block:32px 104px;text-align:center;font-size:13px;color:var(--ink
     background:var(--paper);border-top:1px solid var(--line)}
   .sticky-cta .btn{flex:1}
 }
+
+/* ===== 追加の動き（スクロール連動）===== */
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:40;pointer-events:none}
+.prog i{display:block;height:100%;width:100%;background:var(--wood);transform-origin:0 50%;transform:scaleX(var(--sp,0))}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:26;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:var(--sheet);color:var(--ink);border:1.5px solid var(--ink);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .35s,transform .35s var(--ease),visibility .35s,background .25s,color .25s}
+.totop.on{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--ink);color:var(--on-ink)}
+@media (max-width:700px){.totop{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+
+/* マーカー */
+.mk{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--wood) 38%,transparent) 58%) no-repeat 0 0/100% 100%;padding:0 .1em}
+.motion .mk{background-size:0% 100%;transition:background-size 1.1s .35s var(--ease)}
+.motion .show .mk{background-size:100% 100%}
+
+/* ヒーロー：1文字ずつ */
+.motion .hero h1 .ch{display:inline-block;opacity:0;transform:translateY(.5em);animation:chin .55s var(--ease) forwards;animation-delay:calc(var(--i)*45ms + .15s)}
+.motion .hero h1 .ln>span{animation:none}
+@keyframes chin{to{opacity:1;transform:none}}
+
+/* スライドイン（お悩み） */
+.motion .worries li.pre{transform:translateX(-56px)}
+.motion .worries li:nth-child(even).pre{transform:translateX(56px)}
+
+/* 時間のバー */
+.tbar{display:block;position:relative;height:6px;margin-top:8px;border-radius:3px;background:var(--hl);min-width:120px;overflow:hidden}
+.tbar i{position:absolute;inset:0 auto 0 0;width:100%;background:var(--line);border-radius:3px}
+.tbar b{position:absolute;inset:0 auto 0 0;width:var(--to);background:var(--wood);border-radius:3px}
+.motion .tbar b{width:100%;transition:width 1.4s var(--ease)}
+.motion .tasks.go .tbar b{width:var(--to)}
+.tasks tbody tr:nth-child(2) .tbar b{transition-delay:.12s}.tasks tbody tr:nth-child(3) .tbar b{transition-delay:.24s}
+.tasks tbody tr:nth-child(4) .tbar b{transition-delay:.36s}.tasks tbody tr:nth-child(5) .tbar b{transition-delay:.48s}.tasks tbody tr:nth-child(6) .tbar b{transition-delay:.6s}
+
+/* スタッキングカード */
+@media (min-width:721px){
+  .motion .cards.stack{grid-template-columns:minmax(0,1fr);gap:24px;max-width:760px;margin-inline:auto}
+  .motion .cards.stack .card{position:sticky;top:calc(96px + var(--k)*18px);box-shadow:0 -10px 30px -22px rgba(47,59,53,.45);padding:34px 36px}
+  .motion .cards.stack .card .h3{font-size:24px}
+}
+
+/* 追客メール：スクロール固定で切り替え */
+.motion #sample{padding-block:0}
+.motion #sample .pin-track{height:260vh;position:relative}
+.motion #sample .pin-stage{position:sticky;top:64px;min-height:calc(100vh - 64px);display:flex;align-items:center;padding-block:32px}
+.motion #sample .pin-stage>.wrap{width:100%}
+.motion #sample .mail{transition:none}
+.motion #sample .mail:not(.after){opacity:calc(1 - var(--p2,0)*.45);filter:grayscale(var(--p2,0));transform:scale(calc(1 - var(--p2,0)*.04))}
+.motion #sample .mail.after{opacity:var(--p1,0);transform:translateX(calc((1 - var(--p1,0))*60px))}
+.motion #sample .mail.after{box-shadow:0 0 0 calc(var(--p2,0)*4px) color-mix(in srgb,var(--wood) 25%,transparent)}
+.sw-ind{display:none}
+.motion .sw-ind{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:22px;font:700 13px/1 var(--f-body);color:var(--ink-soft)}
+.sw-ind i{display:block;width:140px;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.sw-ind b{display:block;height:100%;background:var(--wood);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+@media (max-width:720px){
+  .motion #sample .pin-track{height:230vh}
+  .motion #sample .sample{grid-template-columns:minmax(0,1fr);display:grid}
+  .motion #sample .mail{grid-area:1/1}
+  .motion #sample .mail:not(.after){opacity:calc(1 - var(--p1,0))}
+  .motion #sample .mail.after{transform:translateY(calc((1 - var(--p1,0))*40px))}
+  .motion #sample .h2{margin-bottom:20px}
+  .motion #sample .mail p{font-size:13px;line-height:1.75}
+}
+@media (max-height:640px){.motion #sample .pin-track{height:auto}.motion #sample .pin-stage{position:static;min-height:0}.motion #sample .mail{opacity:1!important;transform:none!important;filter:none!important;grid-area:auto!important}}
+
+/* note：横スクロール */
+@media (min-width:861px){
+  .motion #notes{padding-block:0}
+  .motion #notes .hs-track{position:relative;height:var(--hs-h,250vh)}
+  .motion #notes .hs-stage{position:sticky;top:64px;height:calc(100vh - 64px);display:flex;align-items:center;overflow:hidden}
+  .motion #notes .hs-stage>.wrap{width:100%}
+  .motion #notes .notes{display:flex;gap:20px;width:max-content;transform:translateX(calc(var(--hx,0)*-1px));will-change:transform}
+  .motion #notes .note-card{width:340px;min-height:220px;flex:none}
+}
+@media (max-width:860px){
+  .motion #notes .notes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:12px;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+  .motion #notes .notes::-webkit-scrollbar{display:none}
+  .motion #notes .note-card{flex:0 0 82%;scroll-snap-align:start}
+}
+
+/* 伸びるタイムライン */
+.motion .career li:not(:last-child)::after,.motion .steps li:not(:last-child)::after{background:linear-gradient(var(--wood) calc(var(--lg,0)*100%),var(--line) calc(var(--lg,0)*100%))}
+.motion .career li::before,.motion .steps li::before{z-index:1;transition:background .3s,transform .3s var(--ease)}
+.motion .career li.lit::before{background:var(--wood);transform:scale(1.15)}
+.motion .steps li.lit::before{background:var(--wood);transform:translateX(-50%) scale(1.15)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
 </style>
 
+<div class="prog" aria-hidden="true"><i></i></div>
 <header class="bar">
   <div class="wrap">
     <a class="logo" href="#top">LICAON<small>工務店のためのAIサポート</small></a>
@@ -316,13 +401,13 @@ footer{padding-block:32px 104px;text-align:center;font-size:13px;color:var(--ink
       <li class="rv">InstagramやSNSの投稿が、<br>施工事例があっても続かない</li>
       <li class="rv">AIを使いたいけれど、<br>何から始めればいいかわからない</li>
     </ul>
-    <div class="row-end flip rv" style="margin-top:12px"><p class="worry-end">どれも「成約に近い時間」を削っている仕事です。</p><div class="pair"><span class="chara"><svg viewBox="0 0 200 360" role="img" aria-label="ノートPCを持つ吉川"><g class="bob" stroke="#1B1B1B" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="70" y="250" width="60" height="68" rx="8" fill="#22262B"/><line x1="100" y1="262" x2="100" y2="318"/><ellipse cx="82" cy="326" rx="24" ry="13" fill="#FFFFFF"/><ellipse cx="120" cy="326" rx="24" ry="13" fill="#FFFFFF"/><path d="M58 172 Q60 152 82 150 L118 150 Q140 152 142 172 L146 262 L54 262 Z" fill="#26344A"/><path d="M86 150 L114 150 L114 258 L86 258 Z" fill="#FFFFFF"/><path d="M84 150 L98 205 M116 150 L102 205" fill="none"/><path d="M58 176 Q48 206 62 226 L78 222 Q68 202 76 184" fill="#26344A"/><path d="M142 176 Q152 206 138 226 L122 222 Q132 202 124 184" fill="#26344A"/><path d="M56 196 L144 196 L150 236 L50 236 Z" fill="#C9CDD2"/><rect x="46" y="234" width="108" height="10" rx="4" fill="#A9AFB6"/><circle cx="100" cy="214" r="5" fill="#FFFFFF" stroke-width="3"/><ellipse cx="62" cy="232" rx="10" ry="8" fill="#F4D3B3"/><ellipse cx="138" cy="232" rx="10" ry="8" fill="#F4D3B3"/><ellipse cx="50" cy="100" rx="9" ry="12" fill="#F4D3B3"/><ellipse cx="150" cy="100" rx="9" ry="12" fill="#F4D3B3"/><ellipse cx="100" cy="98" rx="52" ry="56" fill="#F4D3B3"/><path d="M48 104 Q40 50 82 38 Q112 28 140 44 Q160 58 152 104 L144 76 L132 92 L124 70 L110 90 L100 68 L86 88 L76 68 L66 90 L58 74 Z" fill="#1E1E1E"/><path d="M70 106 Q78 98 86 106 M114 106 Q122 98 130 106" fill="none"/><path d="M82 124 Q100 146 118 124 Z" fill="#FFFFFF"/><ellipse cx="66" cy="120" rx="7" ry="4" fill="#F2A7A0" stroke="none" opacity=".8"/><ellipse cx="134" cy="120" rx="7" ry="4" fill="#F2A7A0" stroke="none" opacity=".8"/></g></svg></span></div></div>
+    <div class="row-end flip rv" style="margin-top:12px"><p class="worry-end">どれも<span class="mk">「成約に近い時間」を削っている</span>仕事です。</p><div class="pair"><span class="chara"><svg viewBox="0 0 200 360" role="img" aria-label="ノートPCを持つ吉川"><g class="bob" stroke="#1B1B1B" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="70" y="250" width="60" height="68" rx="8" fill="#22262B"/><line x1="100" y1="262" x2="100" y2="318"/><ellipse cx="82" cy="326" rx="24" ry="13" fill="#FFFFFF"/><ellipse cx="120" cy="326" rx="24" ry="13" fill="#FFFFFF"/><path d="M58 172 Q60 152 82 150 L118 150 Q140 152 142 172 L146 262 L54 262 Z" fill="#26344A"/><path d="M86 150 L114 150 L114 258 L86 258 Z" fill="#FFFFFF"/><path d="M84 150 L98 205 M116 150 L102 205" fill="none"/><path d="M58 176 Q48 206 62 226 L78 222 Q68 202 76 184" fill="#26344A"/><path d="M142 176 Q152 206 138 226 L122 222 Q132 202 124 184" fill="#26344A"/><path d="M56 196 L144 196 L150 236 L50 236 Z" fill="#C9CDD2"/><rect x="46" y="234" width="108" height="10" rx="4" fill="#A9AFB6"/><circle cx="100" cy="214" r="5" fill="#FFFFFF" stroke-width="3"/><ellipse cx="62" cy="232" rx="10" ry="8" fill="#F4D3B3"/><ellipse cx="138" cy="232" rx="10" ry="8" fill="#F4D3B3"/><ellipse cx="50" cy="100" rx="9" ry="12" fill="#F4D3B3"/><ellipse cx="150" cy="100" rx="9" ry="12" fill="#F4D3B3"/><ellipse cx="100" cy="98" rx="52" ry="56" fill="#F4D3B3"/><path d="M48 104 Q40 50 82 38 Q112 28 140 44 Q160 58 152 104 L144 76 L132 92 L124 70 L110 90 L100 68 L86 88 L76 68 L66 90 L58 74 Z" fill="#1E1E1E"/><path d="M70 106 Q78 98 86 106 M114 106 Q122 98 130 106" fill="none"/><path d="M82 124 Q100 146 118 124 Z" fill="#FFFFFF"/><ellipse cx="66" cy="120" rx="7" ry="4" fill="#F2A7A0" stroke="none" opacity=".8"/><ellipse cx="134" cy="120" rx="7" ry="4" fill="#F2A7A0" stroke="none" opacity=".8"/></g></svg></span></div></div>
   </div></section>
 
   <section class="blk" id="why"><div class="wrap">
     <div class="eyebrow rv">任せると変わること</div>
     <h2 class="h2 rv">なぜ住宅営業出身の2人に任せると、成約率と作業効率が上がるのか</h2>
-    <div class="cards">
+    <div class="cards stack">
       <article class="card tilt rv"><p class="why">お客さまの検討の流れを、現場で見てきたから</p><span class="so">だから</span><h3 class="h3">追客メールの中身が「売り込み」になりません</h3><p class="d">検討段階ごとに、お客さまが本当に知りたいことをAIで素早く書けるようにします。</p></article>
       <article class="card tilt rv"><p class="why">土地と建物、両方の営業を経験しているから</p><span class="so">だから</span><h3 class="h3">土地なし客の追客までカバーできます</h3><p class="d">土地探し・資金計画・建物の説明を、ひとつの流れで提案できる資料を作ります。</p></article>
       <article class="card tilt rv"><p class="why">ツールを入れて終わりにしないから</p><span class="so">だから</span><h3 class="h3">社員さんが使い続けられる形で根づきます</h3><p class="d">月1回の訪問と研修で、御社のやり方に合った使い方を一緒に決めていきます。</p></article>
@@ -349,7 +434,7 @@ footer{padding-block:32px 104px;text-align:center;font-size:13px;color:var(--ink
     </div>
   </div></section>
 
-  <section class="blk" id="sample"><div class="wrap">
+  <section class="blk" id="sample"><div class="pin-track"><div class="pin-stage"><div class="wrap">
     <div class="eyebrow rv">成果物の見本</div>
     <h2 class="h2 rv">AIで作る追客メールは、こう変わります</h2>
     <div class="sample">
@@ -375,7 +460,8 @@ footer{padding-block:32px 104px;text-align:center;font-size:13px;color:var(--ink
         <ul><li>資料請求のアンケートから、お客様ごとの話題を入れる</li><li>次の一歩（相談会）を具体的に提案する</li></ul>
       </div>
     </div>
-  </div></section>
+    <div class="sw-ind" aria-hidden="true"><span class="sw-a">よくある例</span><i><b></b></i><span class="sw-b">AIの例</span></div>
+  </div></div></div></section>
 
   <section class="blk" id="cases"><div class="wrap">
     <div class="eyebrow rv">導入の声</div>
@@ -387,7 +473,7 @@ footer{padding-block:32px 104px;text-align:center;font-size:13px;color:var(--ink
     </div>
   </div></section>
 
-  <section class="blk" id="notes"><div class="wrap">
+  <section class="blk" id="notes"><div class="hs-track"><div class="hs-stage"><div class="wrap">
     <div class="eyebrow rv">実践レポート</div>
     <h2 class="h2 rv">現場で試したことと結果を、noteに書いています</h2>
     <div class="notes">
@@ -398,7 +484,7 @@ footer{padding-block:32px 104px;text-align:center;font-size:13px;color:var(--ink
       <a class="note-card rv" href="https://note.com/rikaon_ai/n/nf1ed9535e0ec" target="_blank" rel="noopener"><span class="note-tag">見積</span><span class="note-title">図面PDFを送るだけで窓・建具の見積が完成。1時間→10分になった仕組み</span><span class="note-go">noteで読む</span></a>
       <a class="note-card note-all rv" href="https://note.com/rikaon_ai" target="_blank" rel="noopener"><span class="note-title">ほかの記事も、noteで順番に公開しています</span><span class="note-go">記事をすべて見る</span></a>
     </div>
-  </div></section>
+  </div></div></div></section>
 
   <section class="blk" id="team"><div class="wrap">
     <div class="eyebrow rv">2人体制のご紹介</div>
@@ -526,6 +612,8 @@ footer{padding-block:32px 104px;text-align:center;font-size:13px;color:var(--ink
 
 <footer><div class="wrap">LICAON｜工務店のためのAIサポート<br>吉川 嵐・平川 達也</div></footer>
 
+<a class="totop" href="#top" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5l-7 7h4.5v7h5v-7H19z" fill="currentColor"/></svg></a>
+
 <div class="sticky-cta">
   <a class="btn btn-sub" href="#price">料金</a>
   <a class="btn btn-main" href="#contact">相談する</a>
@@ -560,5 +648,58 @@ footer{padding-block:32px 104px;text-align:center;font-size:13px;color:var(--ink
       el.addEventListener('pointerleave',function(){el.style.transform=''});
     });
   }
+})();
+</script>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root=document.documentElement;
+  // 時間のバー（動かなくても比率は表示）
+  function mins(s){var m=s.match(/([\d.]+)\s*(時間|分)/);return m?parseFloat(m[1])*(m[2]==='時間'?60:1):null}
+  [].forEach.call(document.querySelectorAll('.tasks tbody td:last-child'),function(td){
+    var p=td.textContent.split('→');if(p.length<2)return;var a=mins(p[0]),b=mins(p[1]);if(!a||!b)return;
+    var bar=document.createElement('span');bar.className='tbar';bar.setAttribute('aria-hidden','true');
+    bar.style.setProperty('--to',Math.max(4,b/a*100).toFixed(1)+'%');bar.innerHTML='<i></i><b></b>';td.appendChild(bar);
+  });
+  var tops=document.querySelector('.totop'),prog=document.querySelector('.prog i');
+  if(reduce){ if(tops)tops.classList.add('on'); return; }
+  root.classList.add('motion');
+  // 1文字ずつ
+  var i=0;[].forEach.call(document.querySelectorAll('.hero h1 .ln > span'),function(sp){
+    var walk=function(node){[].slice.call(node.childNodes).forEach(function(n){
+      if(n.nodeType===3){var f=document.createDocumentFragment();[].forEach.call(n.textContent,function(c){var s=document.createElement('span');s.className='ch';s.style.setProperty('--i',i++);s.textContent=c;f.appendChild(s)});n.parentNode.replaceChild(f,n)}
+      else walk(n)})};walk(sp);
+  });
+  [].forEach.call(document.querySelectorAll('.cards.stack .card'),function(c,k){c.style.setProperty('--k',k)});
+  // 表のバー
+  var tb=document.querySelector('.tasks');
+  if(tb&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){tb.classList.add('go');o.disconnect()}})},{threshold:.35});o.observe(tb)}else if(tb)tb.classList.add('go');
+  // タイムライン
+  var tls=[].slice.call(document.querySelectorAll('.career li,.steps li'));
+  function layoutTL(){}
+  // ピン留めセクション
+  var sp=document.querySelector('#sample .pin-track'),hs=document.querySelector('#notes .hs-track'),notes=document.querySelector('#notes .notes');
+  function layoutHS(){if(!hs||!notes)return;if(window.innerWidth<861){hs.style.removeProperty('--hs-h');return}
+    var vw=document.querySelector('#notes .hs-stage .wrap').clientWidth-32;var dist=Math.max(0,notes.scrollWidth-vw);hs._dist=dist;
+    hs.style.setProperty('--hs-h',(window.innerHeight+dist*1.1)+'px')}
+  function clamp(v){return v<0?0:v>1?1:v}
+  var ticking=false;
+  function frame(){ticking=false;var vh=window.innerHeight,sy=window.scrollY,dh=document.documentElement.scrollHeight-vh;
+    if(prog)prog.parentNode.style.setProperty('--sp',dh>0?clamp(sy/dh):0);
+    if(tops)tops.classList.toggle('on',sy>vh*1.2);
+    if(sp){var r=sp.getBoundingClientRect(),p=clamp(-r.top/Math.max(1,r.height-vh));var st=sp.parentNode;
+      st.style.setProperty('--p',p.toFixed(3));st.style.setProperty('--p1',clamp((p-.2)/.35).toFixed(3));st.style.setProperty('--p2',clamp((p-.45)/.3).toFixed(3))}
+    if(hs&&hs._dist&&window.innerWidth>=861){var r2=hs.getBoundingClientRect(),q=clamp(-r2.top/Math.max(1,r2.height-vh));hs.style.setProperty('--hx',(q*hs._dist).toFixed(1))}
+    var line=vh*.62;tls.forEach(function(li){var r=li.getBoundingClientRect();li.classList.toggle('lit',r.top+10<line);
+      li.style.setProperty('--lg',clamp((line-r.top-30)/Math.max(1,r.height-36)).toFixed(3))});
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+  function relayout(){layoutHS();layoutTL();frame()}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',function(){clearTimeout(relayout._t);relayout._t=setTimeout(relayout,120)});
+  window.addEventListener('load',relayout);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);
+  relayout();
 })();
 </script>
