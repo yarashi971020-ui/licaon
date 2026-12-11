@@ -243,6 +243,15 @@ footer{padding-block:32px 104px;text-align:center;font-size:13px;color:var(--ink
   .sticky-cta .btn{flex:1}
 }
 
+
+.pp{max-width:40em;margin:18px auto 0;text-align:left}
+.pp summary{cursor:pointer;text-align:center;font-size:13px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;list-style:none;min-height:44px;display:flex;align-items:center;justify-content:center}
+.pp summary::-webkit-details-marker{display:none}
+.pp-body{margin-top:8px;padding:20px 22px;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);font-size:13px;line-height:1.85;color:var(--ink)}
+.pp-body p+p{margin-top:8px}
+.pp-body h3{margin:16px 0 4px;font:700 14px/1.5 var(--f-body)}
+.pp-body a{color:var(--wood)}
+.pp-date{color:var(--ink-soft)}
 /* ===== 追加の動き（スクロール連動）===== */
 .prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:40;pointer-events:none}
 .prog i{display:block;height:100%;width:100%;background:var(--wood);transform-origin:0 50%;transform:scaleX(var(--sp,0))}
@@ -586,7 +595,7 @@ footer{padding-block:32px 104px;text-align:center;font-size:13px;color:var(--ink
       <table class="company">
         <tr><th>会社名</th><td>合同会社LICAON（リカオン）</td></tr>
         <tr><th>代表</th><td>吉川 嵐</td></tr>
-        <tr><th>所在地</th><td>愛知県一宮市今伊勢町本神戸権現9-2</td></tr>
+        <tr><th>所在地</th><td>愛知県一宮市</td></tr>
         <tr><th>事業内容</th><td>工務店・不動産会社向けのAI導入支援<br>業務に合わせたソフト・アプリの開発<br>SNS運用代行</td></tr>
         <tr><th>メンバー</th><td>吉川 嵐（住宅営業 9年目）<br>平川 達也（住宅・不動産営業 8年目）</td></tr>
       </table>
@@ -610,7 +619,22 @@ footer{padding-block:32px 104px;text-align:center;font-size:13px;color:var(--ink
   </div></section>
 </main>
 
-<footer><div class="wrap">LICAON｜工務店のためのAIサポート<br>吉川 嵐・平川 達也</div></footer>
+<footer><div class="wrap">LICAON｜工務店のためのAIサポート<br>吉川 嵐・平川 達也
+  <details class="pp">
+    <summary>プライバシーポリシー</summary>
+    <div class="pp-body">
+      <p>合同会社LICAON（以下「当社」）は、このサイトで取得する情報を次のとおり取り扱います。</p>
+      <h3>アクセス解析について</h3>
+      <p>このサイトでは、利用状況を把握するためにGoogle LLCの「Googleアナリティクス」を使用しています。Googleアナリティクスはクッキー（Cookie）を使って、閲覧したページや滞在時間などの情報を収集します。この情報に、氏名など個人を特定する情報は含まれません。収集された情報はGoogleのプライバシーポリシーに基づいて管理されます。</p>
+      <p>収集を望まない場合は、ブラウザの設定でクッキーを無効にするか、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Googleアナリティクス オプトアウト アドオン</a>をご利用ください。詳しくは<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用</a>をご覧ください。</p>
+      <h3>ご相談フォームについて</h3>
+      <p>ご相談フォーム（Googleフォーム）で入力いただいた会社名・お名前・連絡先・ご相談内容は、ご相談への返信と日程調整、ご提案のためだけに使用します。法令に基づく場合を除き、ご本人の同意なく第三者に提供することはありません。</p>
+      <h3>お問い合わせ</h3>
+      <p>個人情報の取り扱いに関するお問い合わせは、ご相談フォームからご連絡ください。</p>
+      <p class="pp-date">2026年12月11日 制定</p>
+    </div>
+  </details>
+</div></footer>
 
 <a class="totop" href="#top" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5l-7 7h4.5v7h5v-7H19z" fill="currentColor"/></svg></a>
 
